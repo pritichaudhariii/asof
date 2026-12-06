@@ -1,0 +1,504 @@
+{
+ "meta": {
+  "asof": "0.1.0",
+  "seed": 7,
+  "cards": 4000,
+  "merchants": 400,
+  "days": 150,
+  "transactions": 281339,
+  "fraud_rate": 0.01035,
+  "chargebacks": 2650,
+  "rows_train": 112659,
+  "rows_validation": 28254,
+  "rows_production": 84059,
+  "review_share": 0.01,
+  "split": {
+   "warmup": 30,
+   "train": 60,
+   "validation": 15
+  }
+ },
+ "production": {
+  "fraud_rows_with_known_chargeback": 0.0247,
+  "skew": {
+   "rows": 84059,
+   "rows_mismatched": 0,
+   "features": [
+    {
+     "name": "card_txn_count_1h",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "card_txn_count_24h",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "card_amount_sum_24h",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "card_amount_mean_30d",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "card_amount_max_30d",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "card_last_amount_30d",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "card_chargebacks_30d",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "merchant_txn_count_24h",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "merchant_txn_count_30d",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "merchant_amount_mean_30d",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "merchant_chargebacks_30d",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    },
+    {
+     "name": "merchant_chargeback_amount_30d",
+     "mismatches": 0,
+     "max_abs_diff": 0.0
+    }
+   ]
+  }
+ },
+ "modes": [
+  {
+   "mode": "correct",
+   "validation_ap": 0.6875,
+   "production_ap": 0.642,
+   "validation_recall": 0.6575,
+   "production_recall": 0.5938,
+   "fraud_rows_with_known_chargeback_training": 0.038,
+   "audit": {
+    "rows": 140913,
+    "rows_wrong": 0,
+    "features": [
+     {
+      "name": "card_txn_count_1h",
+      "view": "card_activity",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "card_txn_count_24h",
+      "view": "card_activity",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "card_amount_sum_24h",
+      "view": "card_activity",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "card_amount_mean_30d",
+      "view": "card_activity",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "card_amount_max_30d",
+      "view": "card_activity",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "card_last_amount_30d",
+      "view": "card_activity",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "card_chargebacks_30d",
+      "view": "card_chargebacks",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "merchant_txn_count_24h",
+      "view": "merchant_activity",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "merchant_txn_count_30d",
+      "view": "merchant_activity",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "merchant_amount_mean_30d",
+      "view": "merchant_activity",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "merchant_chargebacks_30d",
+      "view": "merchant_chargebacks",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     },
+     {
+      "name": "merchant_chargeback_amount_30d",
+      "view": "merchant_chargebacks",
+      "rows_wrong": 0,
+      "not_yet_known": 0,
+      "unexplained": 0,
+      "median_lead_days": null
+     }
+    ]
+   }
+  },
+  {
+   "mode": "event_time",
+   "validation_ap": 0.7689,
+   "production_ap": 0.3928,
+   "validation_recall": 0.7192,
+   "production_recall": 0.3852,
+   "fraud_rows_with_known_chargeback_training": 0.6548,
+   "audit": {
+    "rows": 140913,
+    "rows_wrong": 48185,
+    "features": [
+     {
+      "name": "card_txn_count_1h",
+      "view": "card_activity",
+      "rows_wrong": 1516,
+      "not_yet_known": 1516,
+      "unexplained": 0,
+      "median_lead_days": 0.4
+     },
+     {
+      "name": "card_txn_count_24h",
+      "view": "card_activity",
+      "rows_wrong": 5859,
+      "not_yet_known": 5859,
+      "unexplained": 0,
+      "median_lead_days": 0.31
+     },
+     {
+      "name": "card_amount_sum_24h",
+      "view": "card_activity",
+      "rows_wrong": 5859,
+      "not_yet_known": 5859,
+      "unexplained": 0,
+      "median_lead_days": 0.31
+     },
+     {
+      "name": "card_amount_mean_30d",
+      "view": "card_activity",
+      "rows_wrong": 5859,
+      "not_yet_known": 5859,
+      "unexplained": 0,
+      "median_lead_days": 0.31
+     },
+     {
+      "name": "card_amount_max_30d",
+      "view": "card_activity",
+      "rows_wrong": 323,
+      "not_yet_known": 323,
+      "unexplained": 0,
+      "median_lead_days": 0.31
+     },
+     {
+      "name": "card_last_amount_30d",
+      "view": "card_activity",
+      "rows_wrong": 4088,
+      "not_yet_known": 4088,
+      "unexplained": 0,
+      "median_lead_days": 0.32
+     },
+     {
+      "name": "card_chargebacks_30d",
+      "view": "card_chargebacks",
+      "rows_wrong": 4869,
+      "not_yet_known": 4869,
+      "unexplained": 0,
+      "median_lead_days": 7.99
+     },
+     {
+      "name": "merchant_txn_count_24h",
+      "view": "merchant_activity",
+      "rows_wrong": 11829,
+      "not_yet_known": 11829,
+      "unexplained": 0,
+      "median_lead_days": 0.4
+     },
+     {
+      "name": "merchant_txn_count_30d",
+      "view": "merchant_activity",
+      "rows_wrong": 11829,
+      "not_yet_known": 11829,
+      "unexplained": 0,
+      "median_lead_days": 0.4
+     },
+     {
+      "name": "merchant_amount_mean_30d",
+      "view": "merchant_activity",
+      "rows_wrong": 11829,
+      "not_yet_known": 11829,
+      "unexplained": 0,
+      "median_lead_days": 0.4
+     },
+     {
+      "name": "merchant_chargebacks_30d",
+      "view": "merchant_chargebacks",
+      "rows_wrong": 32477,
+      "not_yet_known": 32477,
+      "unexplained": 0,
+      "median_lead_days": 8.74
+     },
+     {
+      "name": "merchant_chargeback_amount_30d",
+      "view": "merchant_chargebacks",
+      "rows_wrong": 32477,
+      "not_yet_known": 32477,
+      "unexplained": 0,
+      "median_lead_days": 8.74
+     }
+    ]
+   }
+  },
+  {
+   "mode": "snapshot",
+   "validation_ap": 0.6637,
+   "production_ap": 0.2547,
+   "validation_recall": 0.6027,
+   "production_recall": 0.2642,
+   "fraud_rows_with_known_chargeback_training": 0.2956,
+   "audit": {
+    "rows": 140913,
+    "rows_wrong": 140895,
+    "features": [
+     {
+      "name": "card_txn_count_1h",
+      "view": "card_activity",
+      "rows_wrong": 10945,
+      "not_yet_known": 13,
+      "unexplained": 10932,
+      "median_lead_days": 0.54
+     },
+     {
+      "name": "card_txn_count_24h",
+      "view": "card_activity",
+      "rows_wrong": 78751,
+      "not_yet_known": 876,
+      "unexplained": 77875,
+      "median_lead_days": 0.28
+     },
+     {
+      "name": "card_amount_sum_24h",
+      "view": "card_activity",
+      "rows_wrong": 93053,
+      "not_yet_known": 0,
+      "unexplained": 93053,
+      "median_lead_days": null
+     },
+     {
+      "name": "card_amount_mean_30d",
+      "view": "card_activity",
+      "rows_wrong": 140787,
+      "not_yet_known": 0,
+      "unexplained": 140787,
+      "median_lead_days": null
+     },
+     {
+      "name": "card_amount_max_30d",
+      "view": "card_activity",
+      "rows_wrong": 120651,
+      "not_yet_known": 56,
+      "unexplained": 120595,
+      "median_lead_days": 0.34
+     },
+     {
+      "name": "card_last_amount_30d",
+      "view": "card_activity",
+      "rows_wrong": 140744,
+      "not_yet_known": 0,
+      "unexplained": 140744,
+      "median_lead_days": null
+     },
+     {
+      "name": "card_chargebacks_30d",
+      "view": "card_chargebacks",
+      "rows_wrong": 12250,
+      "not_yet_known": 873,
+      "unexplained": 11377,
+      "median_lead_days": 5.25
+     },
+     {
+      "name": "merchant_txn_count_24h",
+      "view": "merchant_activity",
+      "rows_wrong": 122712,
+      "not_yet_known": 152,
+      "unexplained": 122560,
+      "median_lead_days": 0.21
+     },
+     {
+      "name": "merchant_txn_count_30d",
+      "view": "merchant_activity",
+      "rows_wrong": 136978,
+      "not_yet_known": 251,
+      "unexplained": 136727,
+      "median_lead_days": 0.38
+     },
+     {
+      "name": "merchant_amount_mean_30d",
+      "view": "merchant_activity",
+      "rows_wrong": 140881,
+      "not_yet_known": 0,
+      "unexplained": 140881,
+      "median_lead_days": null
+     },
+     {
+      "name": "merchant_chargebacks_30d",
+      "view": "merchant_chargebacks",
+      "rows_wrong": 60638,
+      "not_yet_known": 6767,
+      "unexplained": 53871,
+      "median_lead_days": 6.18
+     },
+     {
+      "name": "merchant_chargeback_amount_30d",
+      "view": "merchant_chargebacks",
+      "rows_wrong": 66882,
+      "not_yet_known": 2891,
+      "unexplained": 63991,
+      "median_lead_days": 4.67
+     }
+    ]
+   }
+  }
+ ],
+ "skew_faults": [
+  {
+   "fault": "duplicate delivery",
+   "guard": "writes are idempotent on event id",
+   "rows": 16812,
+   "guard_on": {
+    "rows_mismatched": 0,
+    "features_affected": 0
+   },
+   "guard_off": {
+    "rows_mismatched": 15815,
+    "features_affected": 10
+   }
+  },
+  {
+   "fault": "request logged before its features are read",
+   "guard": "window upper bound is strict",
+   "rows": 16812,
+   "guard_on": {
+    "rows_mismatched": 922,
+    "features_affected": 9
+   },
+   "guard_off": {
+    "rows_mismatched": 16812,
+    "features_affected": 9
+   }
+  },
+  {
+   "fault": "stream drops events more than 5 minutes late",
+   "guard": "none: this is a pipeline setting, the test exists to catch it",
+   "rows": 16812,
+   "guard_on": null,
+   "guard_off": {
+    "rows_mismatched": 16666,
+    "features_affected": 12
+   }
+  }
+ ],
+ "other_seeds": [
+  {
+   "seed": 11,
+   "skew_rows_mismatched": 0,
+   "modes": [
+    {
+     "mode": "correct",
+     "validation_ap": 0.5726,
+     "production_ap": 0.6615
+    },
+    {
+     "mode": "event_time",
+     "validation_ap": 0.6657,
+     "production_ap": 0.426
+    },
+    {
+     "mode": "snapshot",
+     "validation_ap": 0.5068,
+     "production_ap": 0.3506
+    }
+   ]
+  },
+  {
+   "seed": 23,
+   "skew_rows_mismatched": 0,
+   "modes": [
+    {
+     "mode": "correct",
+     "validation_ap": 0.5748,
+     "production_ap": 0.6833
+    },
+    {
+     "mode": "event_time",
+     "validation_ap": 0.672,
+     "production_ap": 0.4042
+    },
+    {
+     "mode": "snapshot",
+     "validation_ap": 0.5119,
+     "production_ap": 0.2613
+    }
+   ]
+  }
+ ]
+}

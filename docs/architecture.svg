@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-label="asof architecture: one feature definition compiles to a DuckDB offline engine and a SQLite online store; an audit checks training sets and a skew test compares the two paths">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+      .h { font-size: 13px; font-weight: 600; }
+      .s { font-size: 11.5px; fill: #57606a; }
+      .t { font-size: 15px; font-weight: 600; }
+      .box { fill: #f6f8fa; stroke: #afb8c1; stroke-width: 1.2; rx: 8; }
+      .def { fill: #e8f1fa; stroke: #0072b2; stroke-width: 1.5; rx: 8; }
+      .gate { fill: #fff1e5; stroke: #d55e00; stroke-width: 1.6; rx: 8; }
+      .line { stroke: #57606a; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #57606a; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="920" height="430" rx="10" fill="#ffffff"/>
+  <text x="24" y="32" class="t">One definition, two engines, and two checks that fail the build</text>
+
+  <rect class="box" x="24" y="150" width="170" height="110"/>
+  <text x="109" y="176" class="h" text-anchor="middle">Event sources</text>
+  <text x="109" y="198" class="s" text-anchor="middle">event_time: when it happened</text>
+  <text x="109" y="216" class="s" text-anchor="middle">available_time: when it</text>
+  <text x="109" y="232" class="s" text-anchor="middle">could first be read</text>
+
+  <rect class="def" x="350" y="56" width="220" height="64"/>
+  <text x="460" y="80" class="h" text-anchor="middle">Feature definition</text>
+  <text x="460" y="101" class="s" text-anchor="middle">source · key · fn(column) · window</text>
+
+  <rect class="box" x="290" y="150" width="340" height="76"/>
+  <text x="460" y="174" class="h" text-anchor="middle">Offline engine (DuckDB)</text>
+  <text x="460" y="195" class="s" text-anchor="middle">t − w ≤ event_time &lt; t  and  available_time ≤ t</text>
+  <text x="460" y="212" class="s" text-anchor="middle">training set: one row per prediction</text>
+
+  <rect class="box" x="290" y="262" width="340" height="76"/>
+  <text x="460" y="286" class="h" text-anchor="middle">Online store (SQLite)</text>
+  <text x="460" y="307" class="s" text-anchor="middle">events written in arrival order, idempotent</text>
+  <text x="460" y="324" class="s" text-anchor="middle">features aggregated at read time, strict upper bound</text>
+
+  <rect class="gate" x="700" y="150" width="196" height="76"/>
+  <text x="798" y="174" class="h" text-anchor="middle">asof audit</text>
+  <text x="798" y="195" class="s" text-anchor="middle">any training table: was every</text>
+  <text x="798" y="212" class="s" text-anchor="middle">value knowable at its time?</text>
+
+  <rect class="gate" x="700" y="262" width="196" height="76"/>
+  <text x="798" y="286" class="h" text-anchor="middle">asof skew</text>
+  <text x="798" y="307" class="s" text-anchor="middle">replay history: do served values</text>
+  <text x="798" y="324" class="s" text-anchor="middle">equal training values?</text>
+
+  <rect class="box" x="290" y="366" width="340" height="44"/>
+  <text x="460" y="385" class="h" text-anchor="middle">Reference implementation</text>
+  <text x="460" y="401" class="s" text-anchor="middle">plain loops; property tests hold both engines to it</text>
+
+  <path class="line" d="M194 190 H288"/>
+  <path class="line" d="M194 230 C240 230 240 300 288 300"/>
+  <path class="line" d="M400 120 V148"/>
+  <path class="line" d="M520 120 C660 130 660 250 632 290" />
+  <path class="line" d="M630 188 H698"/>
+  <path class="line" d="M630 300 H698"/>
+  <path class="line" d="M630 212 C668 212 662 284 698 284"/>
+  <path class="dash" d="M460 364 V340" marker-start="url(#arrow)"/>
+</svg>
